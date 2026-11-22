@@ -68,6 +68,18 @@ app.Use(async (context, next) =>
     await next();
 });
 
+// App Service health checks hit the instance directly, so answer before the domain redirect
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.Equals("/healthz", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.ContentType = "text/plain";
+        await context.Response.WriteAsync("OK");
+        return;
+    }
+    await next();
+});
+
 // Domain restriction middleware
 app.Use(async (context, next) =>
 {
