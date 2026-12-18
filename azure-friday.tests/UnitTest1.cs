@@ -317,6 +317,19 @@ public class DomainRedirectTests : IClassFixture<TestWebApplicationFactory>
         Assert.Equal(HttpStatusCode.MovedPermanently, response.StatusCode);
         Assert.StartsWith("http://azurefriday.com", response.Headers.Location?.ToString() ?? "");
     }
+
+    [Theory]
+    [InlineData("its-azure-friday.azurewebsites.net")]
+    [InlineData("localhost")]
+    public async Task HealthCheck_ReturnsOk_ForAnyHost(string host)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Get, "/healthz");
+        request.Headers.Host = host;
+
+        var response = await _client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
 }
 
 #endregion
