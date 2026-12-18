@@ -40,6 +40,13 @@ jobs:
       run: dotnet build "${{ env.TEST_PROJECT }}" --configuration ${{ env.CONFIGURATION }} --no-restore
     - name: Test
       run: dotnet test "${{ env.TEST_PROJECT }}" --configuration ${{ env.CONFIGURATION }} --no-build
+    - name: Test startup with Application Insights enabled
+      env:
+        APPLICATIONINSIGHTS_CONNECTION_STRING: InstrumentationKey=00000000-0000-0000-0000-000000000001;IngestionEndpoint=http://127.0.0.1:1/;LiveEndpoint=http://127.0.0.1:1/
+      run: >-
+        dotnet test "${{ env.TEST_PROJECT }}" --configuration ${{ env.CONFIGURATION }} --no-build
+        --filter 'FullyQualifiedName=azure_friday.tests.DomainRedirectTests.HealthCheck_ReturnsOk_ForAnyHost'
+        -- RunConfiguration.TreatNoTestsAsError=true
     - name: Publish
       if: github.event_name == 'push'
       run: dotnet publish "${{ env.WORKING_DIRECTORY }}" --configuration ${{ env.CONFIGURATION }} --no-build --output "${{ env.AZURE_WEBAPP_PACKAGE_PATH }}"
