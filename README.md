@@ -113,7 +113,7 @@ azd up
 
 ### Option 2: GitHub Actions (automatic)
 
-Push to `master` triggers the CI/CD pipeline which builds, tests, and deploys to the `its-azure-friday` Azure Web App.
+The CI/CD pipeline builds and tests pull requests and pushes to `master`, including a startup check with Application Insights enabled that does not send telemetry to Azure. Successful pushes to `master` deploy to the `its-azure-friday` Azure Web App.
 
 ### Required Secrets
 
