@@ -89,11 +89,13 @@ The app reads episode data from `https://hanselstorage.blob.core.windows.net/out
 
 ### Running Tests
 
+Run from the repository root. The solution includes both the web application and its test project, so solution builds also prepare the tests used by the setup script.
+
 ```bash
 dotnet test
 ```
 
-23 integration and unit tests covering:
+Integration and unit tests covering:
 - Homepage, Privacy page, and 404 handling
 - Episode ID redirects (`/?id=12` → `https://aka.ms/azfr/012`)
 - Videos API endpoint (`/?handler=LoadVideos`) with cache-control headers
